@@ -1,0 +1,36 @@
+# Dados geoespaciais
+data/*
+!data/raw/
+!data/processed/
+!data/splits/
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/splits/.gitkeep
+
+# Modelos e resultados pesados
+results/*
+!results/figures/
+!results/classification/
+!results/segmentation/
+!results/figures/.gitkeep
+!results/classification/.gitkeep
+!results/segmentation/.gitkeep
+
+# Arquivos Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Ambientes virtuais
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+
+# Segredos
+.env
