@@ -8,7 +8,7 @@ TEMPORAL_STRATEGY = "cumulative"
 
 # Ano de referência será definido após a escolha da cena e
 # da disponibilidade dos dados.
-REFERENCE_YEAR = None
+REFERENCE_YEAR = 2024
 
 # Produtos utilizados no projeto.
 SATELLITE_PRODUCT = "Sentinel-2 L2A"
