@@ -1,5 +1,6 @@
 """Divisão geográfica da área piloto por faixas de linhas, com zona de separação (Fase 3.3)."""
 import pandas as pd
+import numpy as np
 
 from src.config import PATCH_SIZE, MIN_VALID_FRACTION, POSITIVE_PATCH_THRESHOLD
 from src.dataset.preprocessing import grade_patches
@@ -40,3 +41,10 @@ def build_patch_index(mask, patch_size=PATCH_SIZE):
                         "label": int(fd[i, j] >= POSITIVE_PATCH_THRESHOLD),
                     })
     return pd.DataFrame(registros)
+
+def coverage_mask(indice, split, shape, patch_size=PATCH_SIZE):
+    """Máscara booleana dos pixels cobertos por pelo menos um patch do conjunto."""
+    cobertura = np.zeros(shape, dtype=bool)
+    for y, x in indice.loc[indice.split == split, ["row_px", "col_px"]].itertuples(index=False):
+        cobertura[y:y + patch_size, x:x + patch_size] = True
+    return cobertura
