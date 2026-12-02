@@ -23,6 +23,7 @@ limiar de decisão 0,5; CPU (8 threads); sem data augmentation (entra na Fase 6)
 
 Médias das últimas 10 épocas: F1 0.987 (CNN) e 0.987 (ResNet18);
 AP 1.000 (CNN) e 0.999 (ResNet18).
+Mediana da perda de validação nas últimas 10 épocas: 0.033 (CNN) e 0.013 (ResNet18).
 Maior perda de validação nas últimas 10 épocas: 0.143 (CNN) e 0.323 (ResNet18).
 
 Custo em CPU: mediana de 13.6 s/época (CNN) e 16.0 s/época (ResNet18);
@@ -41,7 +42,7 @@ e `results/classification/resnet18_6ch_s42/`.
   enquanto no teste a mediana é 0,39 e 18,75% dos positivos têm menos de 20%. O teste tende a ser mais difícil.
 - Treino com 50% de sobreposição: ~169 patches independentes; área, cena e data únicas. Nenhuma conclusão
   sobre generalização temporal ou para outras regiões.
-- A ResNet18 apresentou saltos pontuais na perda de validação com lr constante (ver curvas). Scheduler,
+- A ResNet18 apresentou saltos pontuais na perda de validação com lr constante (máximo 0.323 contra 0.143 da CNN nas últimas 10 épocas), embora sua mediana seja menor (0.013 contra 0.033; ver curvas). Scheduler,
   weight decay e lr serão tratados na Fase 6.
 - A variante com pesos ImageNet adaptados (`pretrained=True`) não foi treinada; fica como experimento opcional.
 - Limiar fixo em 0,5; a calibração na validação pertence à Fase 6. O teste só será aberto na Fase 7.
