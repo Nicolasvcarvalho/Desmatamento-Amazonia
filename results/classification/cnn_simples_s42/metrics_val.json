@@ -11,7 +11,7 @@
   "threshold": 0.5,
   "average_precision": 1.0,
   "loss": 0.003474316706782893,
-  "total_seconds": 303.67305731773376,
+  "total_seconds": 4396.36501455307,
   "hparams": {
     "epochs": 30,
     "lr": 0.001,
