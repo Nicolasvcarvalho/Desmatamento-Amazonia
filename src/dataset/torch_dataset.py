@@ -53,7 +53,7 @@ def make_loaders(patches_dir, normalizer_path, batch_size=32, splits=("train", "
                  return_mask=False, num_workers=0, seed=RANDOM_SEED):
     """DataLoaders por conjunto. Só o treino embaralha (gerador semeado).
 
-    O padrão é ('train', 'val'): o teste só deve ser pedido explicitamente na Fase 7.
+    O padrão é ('train', 'val'): o teste só deve ser pedido explicitamente.
     """
     loaders = {}
     for s in splits:
