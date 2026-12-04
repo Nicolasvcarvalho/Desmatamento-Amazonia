@@ -1,0 +1,24 @@
+{
+  "best_epoch": 15,
+  "tp": 19,
+  "fp": 0,
+  "fn": 0,
+  "tn": 19,
+  "accuracy": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "threshold": 0.5,
+  "average_precision": 1.0,
+  "loss": 0.01586943706742635,
+  "total_seconds": 305.88772773742676,
+  "hparams": {
+    "epochs": 30,
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "optimizer": "Adam",
+    "loss": "BCEWithLogitsLoss",
+    "threads": 8,
+    "augmentation": "nenhuma"
+  }
+}
