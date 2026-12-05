@@ -1,0 +1,36 @@
+{
+  "unet": {
+    "14": "mais FN",
+    "17": "mais FN",
+    "13": "mais FP",
+    "3": "mais FP",
+    "25": "menor IoU",
+    "1": "menor IoU",
+    "4": "maior IoU",
+    "16": "maior IoU",
+    "29": "IoU mediano"
+  },
+  "classificadores": {
+    "26": [
+      "cnn: erro",
+      "resnet18: acerto incerto"
+    ],
+    "29": [
+      "cnn: erro",
+      "resnet18: erro"
+    ],
+    "0": [
+      "cnn: TP confiante"
+    ],
+    "9": [
+      "cnn: TN confiante",
+      "resnet18: TN confiante"
+    ],
+    "18": [
+      "cnn: acerto incerto"
+    ],
+    "1": [
+      "resnet18: TP confiante"
+    ]
+  }
+}
