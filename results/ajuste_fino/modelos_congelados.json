@@ -1,0 +1,45 @@
+{
+  "normalizador": {
+    "arquivo": "data/splits/normalizer_v1.json",
+    "sha256": "c7f6f776043acaeec3d14b465ab6c93371a494925958d9cb2b0cc662e26fce2f"
+  },
+  "limiar_patch_positivo": 0.05,
+  "modelos": {
+    "unet": {
+      "arquivo": "results/segmentation/unet_b16_s42/best.pt",
+      "sha256": "b65c8edddf14365148f03162c4dc488e800f2b0f955b9aa9078bbfee04ea75dc",
+      "epoca": 22,
+      "semente": 42,
+      "limiar": 0.5,
+      "otimizador": "Adam",
+      "lr": 0.001,
+      "weight_decay": 0.0,
+      "batch": 32,
+      "epocas_treinadas": 30
+    },
+    "cnn": {
+      "arquivo": "results/classification/cnn_simples_s42/best.pt",
+      "sha256": "4ebe620bf7ada780a85cfe0262d846ee8bb60a7e1d1dea40bc8d91a23dbc05be",
+      "epoca": 16,
+      "semente": 42,
+      "limiar": 0.5,
+      "otimizador": "Adam",
+      "lr": 0.001,
+      "weight_decay": 0.0,
+      "batch": 32,
+      "epocas_treinadas": 30
+    },
+    "resnet18": {
+      "arquivo": "results/classification/resnet18_6ch_s42/best.pt",
+      "sha256": "a26b62aaee76fa9d24f4bd910c95bfe3bcb3873dfa06781b0a95c1108745f531",
+      "epoca": 26,
+      "semente": 42,
+      "limiar": 0.5,
+      "otimizador": "Adam",
+      "lr": 0.001,
+      "weight_decay": 0.0,
+      "batch": 32,
+      "epocas_treinadas": 30
+    }
+  }
+}
