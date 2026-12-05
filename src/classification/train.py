@@ -49,7 +49,7 @@ def train_one_epoch(model, loader, criterion, optimizer, device="cpu"):
 
 
 def fit(model, loaders, run_dir, *, epochs, lr=1e-3, weight_decay=0.0,
-        criterion=None, device="cpu", seed=RANDOM_SEED, config=None, verbose=True):
+        criterion=None, device="cpu", seed=RANDOM_SEED, config=None, verbose=True, scheduler_fn=None):
     """Treina, valida a cada época e grava histórico e checkpoints em run_dir.
 
     Melhor checkpoint = menor perda de validação (mais estável que o F1 com 38 patches).
@@ -59,6 +59,7 @@ def fit(model, loaders, run_dir, *, epochs, lr=1e-3, weight_decay=0.0,
     run_dir.mkdir(parents=True, exist_ok=True)
     criterion = criterion or nn.BCEWithLogitsLoss()
     optimizer = torch.optim.Adam(model.parameters(), lr=lr, weight_decay=weight_decay)
+    scheduler = scheduler_fn(optimizer) if scheduler_fn else None
     model.to(device)
 
     hparams = {"epochs": epochs, "lr": lr, "weight_decay": weight_decay,
@@ -70,6 +71,8 @@ def fit(model, loaders, run_dir, *, epochs, lr=1e-3, weight_decay=0.0,
     for ep in range(1, epochs + 1):
         t0 = time.time()
         tr_loss = train_one_epoch(model, loaders["train"], criterion, optimizer, device)
+        if scheduler is not None:
+            scheduler.step()
         mv, _, _ = evaluate(model, loaders["val"], criterion, device)
         linha = {"epoch": ep, "train_loss": tr_loss, "val_loss": mv["loss"],
                  "val_acc": mv["accuracy"], "val_precision": mv["precision"],

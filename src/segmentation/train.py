@@ -27,11 +27,12 @@ def train_one_epoch(model, loader, criterion, optimizer, device="cpu"):
 
 
 def fit(model, loaders, run_dir, *, epochs, criterion, lr=1e-3, weight_decay=0.0,
-        device="cpu", seed=RANDOM_SEED, config=None, verbose=True):
+        device="cpu", seed=RANDOM_SEED, config=None, verbose=True, scheduler_fn=None):
     run_dir = Path(run_dir)
     run_dir.mkdir(parents=True, exist_ok=True)
     model.to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=lr, weight_decay=weight_decay)
+    scheduler = scheduler_fn(optimizer) if scheduler_fn else None
     hparams = {"epochs": epochs, "lr": lr, "weight_decay": weight_decay,
                "optimizer": "Adam", "batch_size": loaders["train"].batch_size,
                **(config or {})}
@@ -39,6 +40,8 @@ def fit(model, loaders, run_dir, *, epochs, criterion, lr=1e-3, weight_decay=0.0
     for epoch in range(1, epochs + 1):
         t0 = time.perf_counter()
         train_loss = train_one_epoch(model, loaders["train"], criterion, optimizer, device)
+        if scheduler is not None:
+            scheduler.step()
         v = evaluate(model, loaders["val"], criterion, device)
         row = {"epoch": epoch, "train_loss": train_loss, "val_loss": v["loss"],
                "val_iou": v["iou"], "val_dice": v["dice"],
