@@ -1,7 +1,7 @@
-# Fase 4 — Classificação de patches (CNN simples × ResNet18 de seis canais)
+# Classificação de patches (CNN simples × ResNet18 de seis canais)
 
 Registro metodológico. Data: 24/11/2026. Dados: `data/processed/patches_area_piloto_v1/`
-(treino 587, validação 38, teste 35). **O conjunto de teste não foi utilizado nesta fase.**
+(treino 587, validação 38, teste 35). **O conjunto de teste não foi utilizado nesta etapa.**
 
 ## 1. Implementação
 - `src/dataset/torch_dataset.py`: `PatchDataset` (DN -> reflectância -> z-score do treino, parâmetros de
@@ -13,7 +13,7 @@ Registro metodológico. Data: 24/11/2026. Dados: `data/processed/patches_area_pi
 
 ## 2. Condições comuns de treino
 Semente 42; Adam, lr 1e-3, sem weight decay; `BCEWithLogitsLoss` sem `pos_weight`; 30 épocas; batch 32;
-limiar de decisão 0,5; CPU (8 threads); sem data augmentation (entra na Fase 6).
+limiar de decisão 0,5; CPU (8 threads); sem data augmentation (avaliado no ajuste fino).
 
 ## 3. Resultados na validação (melhor época por menor perda de validação)
 | Modelo | Melhor época | Perda | Acc | Precision | Recall | F1 | AP | TP/FP/FN/TN |
@@ -29,7 +29,7 @@ Maior perda de validação nas últimas 10 épocas: 0.143 (CNN) e 0.323 (ResNet1
 Custo em CPU: mediana de 13.6 s/época (CNN) e 16.0 s/época (ResNet18);
 tempo total 73.3 min e 47.3 min.
 
-Figuras: `results/figures/fase4_matrizes_confusao_val.png`, `results/figures/fase4_curvas_aprendizado.png`.
+Figuras: `results/figures/classificacao_matrizes_confusao_val.png`, `results/figures/classificacao_curvas_aprendizado.png`.
 Tabela: `results/classification/comparacao_validacao.csv`. Checkpoints: `results/classification/cnn_simples_s42/`
 e `results/classification/resnet18_6ch_s42/`.
 
@@ -43,6 +43,6 @@ e `results/classification/resnet18_6ch_s42/`.
 - Treino com 50% de sobreposição: ~169 patches independentes; área, cena e data únicas. Nenhuma conclusão
   sobre generalização temporal ou para outras regiões.
 - A ResNet18 apresentou saltos pontuais na perda de validação com lr constante (máximo 0.323 contra 0.143 da CNN nas últimas 10 épocas), embora sua mediana seja menor (0.013 contra 0.033; ver curvas). Scheduler,
-  weight decay e lr serão tratados na Fase 6.
+  weight decay e lr serão tratados no ajuste fino.
 - A variante com pesos ImageNet adaptados (`pretrained=True`) não foi treinada; fica como experimento opcional.
-- Limiar fixo em 0,5; a calibração na validação pertence à Fase 6. O teste só será aberto na Fase 7.
+- Limiar fixo em 0,5; a calibração na validação pertence ao ajuste fino. O teste só será aberto na avaliação final.

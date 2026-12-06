@@ -1,6 +1,6 @@
-# Fase 2 — Aquisição e alinhamento geoespacial piloto
+# Aquisição e alinhamento geoespacial piloto
 
-Registro metodológico. Caminho de destino: `report/metodologia/fase2_aquisicao_alinhamento.md`.
+Registro metodológico. Caminho de destino: `report/metodologia/aquisicao_alinhamento.md`.
 Notebooks de origem: `notebooks/01_exploracao_dados.ipynb` e `notebooks/02_alinhamento_geoespacial.ipynb`.
 
 ## 1. Resumo
@@ -49,7 +49,7 @@ Cobertura da área piloto pela cena: 100%. Tile único (sem mosaico).
   e B8; B11 e B12 nativas.
 - Valores armazenados como **DN originais** (`uint16`, `nodata=0`). Quantificação e offset BOA lidos do
   `MTD_MSIL2A.xml` e gravados nas tags do GeoTIFF; reflectância = (DN + offset) / quantificação. A conversão
-  fica para a normalização (Fase 3).
+  fica para a normalização.
 - Nenhuma banda apresentou pixels com valor 0 na área piloto.
 - Saídas: `data/processed/s2_piloto_20240803_6b_20m.tif` e `data/processed/s2_piloto_20240803_scl_20m.tif`.
 
@@ -110,7 +110,7 @@ Desmatamento entre pixels válidos: **24,13%**.
 - **Água:** a camada de hidrografia não tem feições na área; a água depende da SCL (1 pixel).
 - **Reamostragem:** a média 2 × 2 suaviza bordas das bandas de 10 m.
 
-## 8. Pendências para a Fase 3
+## 8. Pendências
 
 - Registrar quantificação e offset lidos do XML (`QUANT`, `OFFSET`).
 - Avaliar a suficiência de dados: uma área de ~50 km rende poucas centenas de patches 128 × 128 sem

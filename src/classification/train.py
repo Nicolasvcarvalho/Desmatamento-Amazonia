@@ -1,4 +1,3 @@
-"""Laço de treino e validação dos classificadores de patches."""
 import json
 import random
 import subprocess
@@ -32,7 +31,6 @@ def git_hash():
 
 
 def train_one_epoch(model, loader, criterion, optimizer, device="cpu"):
-    """Uma época de treino. Interrompe se a perda não for finita. Retorna a perda média."""
     model.train()
     soma, n = 0.0, 0
     for batch in loader:
@@ -50,11 +48,6 @@ def train_one_epoch(model, loader, criterion, optimizer, device="cpu"):
 
 def fit(model, loaders, run_dir, *, epochs, lr=1e-3, weight_decay=0.0,
         criterion=None, device="cpu", seed=RANDOM_SEED, config=None, verbose=True, scheduler_fn=None):
-    """Treina, valida a cada época e grava histórico e checkpoints em run_dir.
-
-    Melhor checkpoint = menor perda de validação (mais estável que o F1 com 38 patches).
-    Arquivos: history.csv (a cada época), last.pt, best.pt, metrics_val.json (melhor época).
-    """
     run_dir = Path(run_dir)
     run_dir.mkdir(parents=True, exist_ok=True)
     criterion = criterion or nn.BCEWithLogitsLoss()

@@ -1,0 +1,33 @@
+{
+  "bands": [
+    "B2",
+    "B3",
+    "B4",
+    "B8",
+    "B11",
+    "B12"
+  ],
+  "mean": [
+    0.03194153213893545,
+    0.04998970075465615,
+    0.04235286794075466,
+    0.28360624145225666,
+    0.18371262132642183,
+    0.09371840205469814
+  ],
+  "std": [
+    0.01700506643935363,
+    0.0214279914541025,
+    0.03999483088655822,
+    0.04466058667068473,
+    0.08482876798288601,
+    0.06772598128938692
+  ],
+  "n_pixels": 2824007,
+  "versao": 1,
+  "estrategia": "z-score por banda",
+  "reflectancia": "(DN + boa_add_offset) / boa_quantification, recorte em 0",
+  "boa_add_offset": -1000.0,
+  "boa_quantification": 10000.0,
+  "ajustado_com": "pixels válidos cobertos por patches de treino (area_piloto_split_v1)"
+}

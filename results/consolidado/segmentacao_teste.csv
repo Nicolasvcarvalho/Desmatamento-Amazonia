@@ -1,0 +1,2 @@
+modelo,tp,fp,fn,tn,iou,dice,precision,recall,accuracy,average_precision,prevalence
+U-Net,91379,13671,11350,446436,0.7850,0.8796,0.8699,0.8895,0.9555,0.9299,0.1825

@@ -1,4 +1,3 @@
-"""Normalização por banda (z-score) ajustada só com o treino (Fase 3.4)."""
 import json
 from pathlib import Path
 
@@ -8,7 +7,6 @@ from src.config import BANDS, IGNORE_INDEX
 
 
 def fit_normalizer(refl, mask, cobertura_treino):
-    """Média e desvio por banda, só com pixels válidos cobertos por patches de treino."""
     sel = cobertura_treino & (mask != IGNORE_INDEX)
     media = [float(refl[i][sel].mean(dtype=np.float64)) for i in range(refl.shape[0])]
     desvio = [float(refl[i][sel].std(dtype=np.float64)) for i in range(refl.shape[0])]
@@ -16,7 +14,6 @@ def fit_normalizer(refl, mask, cobertura_treino):
 
 
 def apply_normalizer(refl, norm):
-    """(refl - média) / desvio, banda a banda, para array (bandas, altura, largura)."""
     media = np.asarray(norm["mean"], dtype="float32")[:, None, None]
     desvio = np.asarray(norm["std"], dtype="float32")[:, None, None]
     return (refl - media) / desvio

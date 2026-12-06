@@ -19,7 +19,7 @@ A divisão não atingiu a proporção planejada de 70/15/15. Com faixas espaciai
 | CNN simples | 390.017 | 33 de 35 | 0 | 2 | 0,933 (0,815 a 1,000) |
 | ResNet18 | 11.186.433 | 34 de 35 | 0 | 1 | 0,968 (0,889 a 1,000) |
 
-Os dois modelos superam com folga a referência trivial de prever sempre "negativo" (19 de 35 acertos). Nenhum produziu falso positivo.
+Os dois modelos superam com folga a referência trivial de prever sempre "negativo" (19 de 35 acertos). Nenhum produziu falso positivo. Ambos tiveram average precision 1,000 no teste: as probabilidades ordenaram corretamente todos os patches, e os erros decorrem do limiar fixo de 0,5, que não foi reajustado após a abertura do teste.
 
 A diferença entre eles é de um patch, e o intervalo da diferença de F1 (0,000 a 0,122) inclui zero. Não há superioridade demonstrada da ResNet18, apesar de ela ter cerca de 29 vezes mais parâmetros.
 

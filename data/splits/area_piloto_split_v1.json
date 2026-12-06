@@ -1,0 +1,47 @@
+{
+  "versao": 1,
+  "patch_size": 128,
+  "min_valid_fraction": 0.7,
+  "positive_threshold": 0.05,
+  "split_rows": {
+    "train": [
+      [
+        0,
+        1
+      ],
+      [
+        6,
+        11
+      ],
+      [
+        17,
+        18
+      ]
+    ],
+    "val": [
+      [
+        3,
+        4
+      ]
+    ],
+    "test": [
+      [
+        13,
+        15
+      ]
+    ]
+  },
+  "buffer_rows": [
+    2,
+    5,
+    12,
+    16
+  ],
+  "strides": {
+    "train": 64,
+    "val": 128,
+    "test": 128
+  },
+  "mascara": "prodes_mask_piloto_2024_cum_20m.tif",
+  "imagem": "s2_piloto_20240803_6b_20m.tif"
+}

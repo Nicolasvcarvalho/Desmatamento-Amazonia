@@ -1,15 +1,15 @@
-# Fase 3 — Exploração espectral e engenharia de patches
+# Exploração espectral e engenharia de patches
 
-Registro metodológico. Caminho de destino: `report/metodologia/fase3_exploracao_patches.md`.
+Registro metodológico. Caminho de destino: `report/metodologia/exploracao_patches.md`.
 Notebook: `notebooks/03_exploracao_espectral_e_patches.ipynb`.
 Código reutilizável: `src/dataset/preprocessing.py`, `splits.py`, `normalization.py`, `patches.py`.
 
 ## 1. Resumo
 
-A partir da imagem de seis bandas (20 m) e da máscara PRODES da área piloto (Fase 2), foram: explorados os
+A partir da imagem de seis bandas (20 m) e da máscara PRODES da área piloto, foram: explorados os
 espectros por classe; definidas as regras de qualidade; criada uma divisão geográfica em faixas com zona de
 separação; ajustada uma normalização z-score só com o treino; e extraídos 660 patches 128 × 128 (587 treino,
-38 validação, 35 teste) com máscara e rótulo binário. Toda a Fase 3 usa uma única cena (S2B 2024-08-03) e
+38 validação, 35 teste) com máscara e rótulo binário. Toda esta etapa usa uma única cena (S2B 2024-08-03) e
 uma única área de ~50 km.
 
 ## 2. Exploração espectral
@@ -71,7 +71,7 @@ Faixas de linhas da grade 128 × 128 (norte → sul), com uma linha (2,56 km) de
   (2 linhas reduziam o treino para ~113 patches).
 - Composição por pixel (floresta / desmatamento / ignorado): treino 71,8 / 26,2 / 1,9%; validação
   62,3 / 36,6 / 1,1%; teste 80,2 / 17,9 / 1,8%.
-- Área extra como teste independente: adiada; reavaliar após a Fase 4.
+- Área extra como teste independente: adiada; reavaliar após a classificação.
 
 Arquivos: `data/splits/area_piloto_patches_v1.csv`, `data/splits/area_piloto_split_v1.json`.
 
@@ -110,7 +110,7 @@ marginais, negativos puros e com traço, patches com pixels ignorados).
 - Áreas ignoradas (ciano) aparecem ao longo de igarapés e trilhas e em manchas rosadas.
 - Vários negativos puros contêm manchas pequenas rosadas/marrons dentro da floresta, não rotuladas como
   desmatamento (possivelmente clareiras abaixo da área mínima de mapeamento do PRODES ou aberturas naturais);
-  são candidatos a falsos positivos aparentes na Fase 7.
+  são candidatos a falsos positivos aparentes na avaliação final.
 - A classe 1 inclui áreas com textura heterogênea/verde (pasto com rebrota, degradação progressiva), além de
   solo exposto.
 
@@ -150,8 +150,8 @@ floresta.
   heterogênea; resíduo e não floresta tratados como ignorados sem verificação de campo.
 - Treino com sobreposição de 50% (passo 64): o número de exemplos independentes é próximo de 169.
 
-## 10. Pendências para a Fase 4
+## 10. Pendências
 
 - Implementar `Dataset` e `DataLoader` (conversão DN → reflectância → z-score com `normalizer_v1.json`).
 - Definir o tratamento do desbalanceamento (prevalência de patches positivos próxima de 48%).
-- Augmentation sincronizado apenas no treino (Fase 6).
+- Augmentation sincronizado apenas no treino (ajuste fino).

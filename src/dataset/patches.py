@@ -1,4 +1,3 @@
-"""Extração e leitura de patches"""
 from pathlib import Path
 
 import numpy as np
@@ -8,7 +7,6 @@ from src.config import PATCH_SIZE
 
 
 def extract_patches(img, mask, meta, patch_size=PATCH_SIZE):
-    """Recorta (bandas, P, P) da imagem e (P, P) da máscara para cada linha de `meta`."""
     n = len(meta)
     X = np.empty((n, img.shape[0], patch_size, patch_size), dtype=img.dtype)
     M = np.empty((n, patch_size, patch_size), dtype=mask.dtype)
@@ -28,7 +26,6 @@ def save_patches(pasta, split, X, M, y, meta):
 
 
 def load_patches(pasta, split, mmap=True):
-    """Retorna (X, M, y, meta). Com mmap=True os arrays grandes não vão inteiros para a RAM."""
     pasta = Path(pasta)
     modo = "r" if mmap else None
     return (np.load(pasta / f"{split}_X.npy", mmap_mode=modo),
