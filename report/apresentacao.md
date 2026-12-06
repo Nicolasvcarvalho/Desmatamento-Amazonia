@@ -120,7 +120,7 @@ Diferença de um patch: não há superioridade demonstrada
 
 # Exemplos de segmentação
 
-![bg contain](../results/figures/unet_exemplos_teste.png)
+![h:500](../results/figures/unet_exemplos_teste_slide.png)
 
 ---
 
