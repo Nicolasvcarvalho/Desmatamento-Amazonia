@@ -25,14 +25,14 @@ A área piloto tem cerca de 50,4 × 50,4 km. Ela foi escolhida entre janelas can
 
 ## 3. Processamento geoespacial
 
-![Imagem e classificação de cena](../../results/figures/s2_piloto_rgb_scl.png)
+![Imagem e classificação de cena](../results/figures/s2_piloto_rgb_scl.png)
 
 - Bandas B2, B3, B4, B8, B11 e B12 em grade de 20 m (EPSG:32721), com 2521 × 2522 pixels. As bandas de 10 m foram reamostradas por média de blocos 2 × 2.
 - Rótulo acumulado até 2024, rasterizado na grade exata da imagem, com 0 para floresta, 1 para desmatamento e 255 para ignorado.
 - Recebem 255 a hidrografia, as áreas não florestais, o resíduo do PRODES e as classes de qualidade 0, 1, 2, 3, 6, 8, 9, 10 e 11 da camada SCL.
 - Reflectância calculada como (DN − 1000) / 10000, com valores negativos zerados.
 
-![Máscara sobreposta à imagem](../../results/figures/s2_piloto_mascara_sobreposicao.png)
+![Máscara sobreposta à imagem](../results/figures/s2_piloto_mascara_sobreposicao.png)
 
 ## 4. Conjuntos de dados
 
@@ -46,9 +46,9 @@ A divisão é geográfica, por faixas de linhas da grade de patches, com faixas 
 
 O treino usa 50% de sobreposição e equivale a cerca de 169 patches sem sobreposição. A proporção planejada de 70/15/15 não foi atingida. A normalização é um z-score por banda ajustado somente com pixels do treino.
 
-![Divisão geográfica](../../results/figures/split_geografico.png)
+![Divisão geográfica](../results/figures/split_geografico.png)
 
-![Distribuição das bandas por classe](../../results/figures/hist_bandas_por_classe.png)
+![Distribuição das bandas por classe](../results/figures/hist_bandas_por_classe.png)
 
 As bandas do infravermelho de ondas curtas foram as que mais separaram as classes (d de Cohen de 2,44 em B11 e 2,24 em B12), e a B8 a que menos separou (0,54).
 
@@ -72,7 +72,7 @@ Foram testados augmentation com as oito orientações do quadrado e um scheduler
 
 O limiar 0,5 foi mantido. Na U-Net, o melhor limiar de validação (0,41) elevaria a IoU de 0,9237 para apenas 0,9259, e o ótimo variou entre sementes. Modelos, limiar e normalizador foram congelados, com hashes registrados, antes da abertura do teste.
 
-![Limiares na validação](../../results/figures/limiares_validacao.png)
+![Limiares na validação](../results/figures/limiares_validacao.png)
 
 ## 8. Resultados no teste
 
@@ -85,9 +85,9 @@ O limiar 0,5 foi mantido. Na U-Net, o melhor limiar de validação (0,41) elevar
 
 A diferença de um patch não demonstra superioridade: o intervalo da diferença de F1 (0,000 a 0,122) inclui zero. Os dois modelos tiveram average precision 1,000, ou seja, ordenaram corretamente todos os patches, e os erros decorrem do limiar fixo.
 
-![Matrizes de confusão](../../results/figures/matrizes_confusao_teste.png)
+![Matrizes de confusão](../results/figures/matrizes_confusao_teste.png)
 
-![Exemplos dos classificadores](../../results/figures/classificadores_exemplos_teste.png)
+![Exemplos dos classificadores](../results/figures/classificadores_exemplos_teste.png)
 
 ### 8.2 Segmentação
 
@@ -98,9 +98,9 @@ A diferença de um patch não demonstra superioridade: o intervalo da diferença
 
 No teste: IC 95% da IoU de 0,711 a 0,849 e do Dice de 0,831 a 0,918; precision 0,870; recall 0,890; accuracy 0,956; average precision 0,930; 91.379 TP, 13.671 FP, 11.350 FN e 446.436 TN. Prever todos os pixels como floresta daria accuracy próxima de 0,817.
 
-![Exemplos de segmentação](../../results/figures/unet_exemplos_teste.png)
+![Exemplos de segmentação](../results/figures/unet_exemplos_teste.png)
 
-![Mapa da faixa de teste](../../results/figures/mapa_faixa_teste.png)
+![Mapa da faixa de teste](../results/figures/mapa_faixa_teste.png)
 
 ### 8.3 Coerência entre tarefas
 
